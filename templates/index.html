@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Action Recognition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen">
+    <nav class="w-full bg-blue-600 p-4 text-white text-center text-xl font-bold">Action Recognition</nav>
+    <div class="bg-white shadow-lg rounded-lg p-6 mt-10 w-3/4 flex flex-col items-center">
+        <label class="block text-gray-700 text-sm font-bold mb-2">Upload a Video</label>
+        <form action="/predict" method="POST" enctype="multipart/form-data" class="w-full flex flex-col items-center">
+            <input id="videoInput" name="file" type="file" accept="video/*" class="mb-4 border p-2 w-full" required />
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Predict</button>
+        </form>
+        <div id="loading" class="hidden mt-4 text-blue-500">Processing...</div>
+        {% if action %}
+        <div id="result" class="mt-4 text-lg font-semibold">Detected Action: {{ action }} (Confidence: {{ confidence }})</div>
+        <video id="videoPlayer" class="mt-4" controls loop>
+            <source src="{{ video_url }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        {% endif %}
+    </div>
+</body>
+</html>
